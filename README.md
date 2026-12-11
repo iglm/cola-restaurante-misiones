@@ -1,8 +1,32 @@
+<p align="center"><img src="assets/readme-hero.svg" alt="Cola restaurante de misiones — Lucas Mateo Tabares Franco" width="100%"></p>
+
+<p align="center">[![License: MIT](https://img.shields.io/badge/license-MIT-16a34a?style=flat-square)](LICENSE) [![CI](https://github.com/iglm/cola-restaurante-misiones/actions/workflows/tests.yml/badge.svg)](https://github.com/iglm/cola-restaurante-misiones/actions/workflows/tests.yml) [![Python](https://img.shields.io/badge/Python-0f3d24?style=flat-square&logo=python&logoColor=white)](https://github.com/iglm/cola-restaurante-misiones) [![Last commit](https://img.shields.io/github/last-commit/iglm/cola-restaurante-misiones?style=flat-square&color=f59e0b)](https://github.com/iglm/cola-restaurante-misiones/commits) [![Author](https://img.shields.io/badge/author-Lucas%20Mateo%20Tabares%20Franco-7c4a12?style=flat-square)](https://lucasmateo.cloud)</p>
+
+<p align="center"><strong>Español</strong> · <a href="https://lucasmateo.cloud">lucasmateo.cloud</a> · <a href="https://github.com/iglm">Perfil de Lucas Mateo Tabares Franco</a></p>
+
 # Cola restaurante de misiones
 
-**Ticket al llegar, terminar el pedido en el fogón, siguiente ticket más viejo, nadie se queda sin comer.**
+Método de trabajo para personas y agentes que reciben muchas órdenes seguidas sin perder ninguna ni abandonar a medias la que ya empezaron.
 
-Método de trabajo para personas y agentes de IA que reciben muchas órdenes seguidas sin perder ninguna ni abandonar a medias la que ya empezaron. Nació el 2026-12-10 de una orden de **Lucas Mateo Tabares Franco**: puede mandar 59 cosas; primero se resuelve lo que se está haciendo y luego lo demás, como en un restaurante donde reciben pedidos y van entregando.
+## Arquitectura en una mirada
+
+```mermaid
+flowchart LR
+  A["🎟️ Ticket al llegar"] --> B["📋 Cola por prioridad"]
+  B --> C["🔥 Un pedido en el fogón"]
+  C --> D["📄 Entrega con evidencia"]
+  D --> E["🔔 Campanada de cierre"]
+  C -->|bloqueo| F["⛔ Bloqueo declarado"]
+```
+
+## Qué incluye
+
+| Regla | En la práctica |
+|---|---|
+| Ticket primero | Capturar ID, hora, prioridad y tamaño en segundos |
+| Fogón único | Terminar o declarar bloqueo antes de cambiar |
+| FIFO | Dentro de cada prioridad manda el más viejo |
+| Tres campanadas | Recibo, mitad si es grande y cierre con evidencia |
 
 ## El problema
 

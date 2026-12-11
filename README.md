@@ -83,6 +83,48 @@ Lucas grita 59 labores en la puerta. El mayordomo no corre detrás de la última
 - Mantenimiento: todo cambio de regla se documenta aquí y en el cerebro de la casa el mismo día; las mejoras abiertas viven en [`docs/mejoras-y-enlaces.md`](docs/mejoras-y-enlaces.md).
 - Privacidad: este repositorio es genérico. Nunca entran secretos, datos de clientes, casos personales ni credenciales.
 
+## 🔀 Flujos de trabajo
+
+La cocina contada en tres diagramas: las piezas del método, el recorrido de un pedido desde el ticket hasta la campanada, y la revisión que evita servir un plato a medias.
+
+### 1. Arquitectura
+
+```mermaid
+flowchart TB
+  A["Tickets que llegan"] --> B["Cola por prioridad y antigüedad"]
+  B --> C["Un fogón por carril de trabajo"]
+  C --> D["Entrega con evidencia"]
+  D --> E["Campanada de cierre"]
+  C --> F["Bloqueo declarado, nunca silencio"]
+  B --> G["Tablero visible para decidir"]
+  F --> G
+```
+
+### 2. Flujo de trabajo / uso paso a paso
+
+```mermaid
+flowchart LR
+  A["1. add: anotar el ticket al llegar"] --> B["2. list: ver la cola completa"]
+  B --> C["3. next: tomar el más viejo de su prioridad"]
+  C --> D["4. start: un solo pedido en el fogón"]
+  D --> E["5. Trabajar hasta entregar o declarar bloqueo"]
+  E --> F["6. close: cerrar con la evidencia en destino"]
+```
+
+### 3. Verificación y calidad
+
+```mermaid
+flowchart TB
+  A["Pedido listo según el productor"] --> B{"¿Lo revisa alguien distinto?"}
+  B -->|No| C["No se sirve: falta verificador"]
+  C --> A
+  B -->|Sí| D["Verificador comprueba la evidencia de cierre"]
+  D --> E{"¿Cumple lo pedido en el ticket?"}
+  E -->|Sí| F["Campanada final y siguiente pedido"]
+  E -->|No| G["Vuelve al fogón con la corrección anotada"]
+  G --> A
+```
+
 ## Licencia
 
 MIT. Ver [`LICENSE`](LICENSE).
